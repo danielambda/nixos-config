@@ -86,17 +86,17 @@ let colors = self.hashColors; in
             {
               key = "l";
               desc = "Logout & Suspend";
-              cmd = "${noctaliaExe} ipc call lockScreen lock && systemctl suspend";
+              cmd = "${noctaliaExe} msg session lock-and-suspend";
             }
             {
               key = "b";
               desc = "Bluetooth";
-              cmd = "${noctaliaExe} ipc call bluetooth togglePanel";
+              cmd = "${noctaliaExe} msg panel-toggle control-center bluetooth";
             }
             {
               key = "w";
               desc = "Wifi";
-              cmd = "${noctaliaExe} ipc call wifi togglePanel";
+              cmd = "${noctaliaExe} msg panel-toggle control-center network";
             }
             {
               key = "z";
@@ -126,7 +126,7 @@ let colors = self.hashColors; in
             {
               key = "r";
               desc = "Run";
-              cmd = "${noctaliaExe} ipc call launcher toggle";
+              cmd = "${noctaliaExe} msg panel-toggle launcher";
             }
           ];
 
