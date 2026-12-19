@@ -1,6 +1,9 @@
 { inputs, ... }: {
   flake.nixosModules.desktop = { pkgs, ... }: {
     services.udev.packages = [pkgs.vial];
+    services.udev.extraRules = ''
+      SUBSYSTEM=="dmi", KERNEL=="id", RUN+="${pkgs.coreutils}/bin/chmod 0644 /sys/class/dmi/id/product_uuid /sys/class/dmi/id/board_serial"
+    '';
     nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];
 
     fonts.packages = with pkgs; [
@@ -51,6 +54,7 @@
       graphics = {
         enable = true;
         enable32Bit = true;
+        extraPackages = [ pkgs.libglvnd ];
       };
     };
   };
